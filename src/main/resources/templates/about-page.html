@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Kerala Institute of Digital Education (K-IDE)</title>
+  <style>
+    :root{
+      --bg:#0f1720;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#00c2a8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #061021 0%, #081226 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      min-height:100vh;
+      gap:20px;
+      font-size:15px;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+    }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:22px;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      box-shadow: 0 8px 28px rgba(2,6,23,0.6);
+    }
+    .logo {
+      width:86px;
+      height:86px;
+      border-radius:12px;
+      background:linear-gradient(135deg, var(--accent), #006bff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#042028;
+      font-size:20px;
+      flex-shrink:0;
+    }
+    .title {
+      flex:1;
+    }
+    .title h1{
+      margin:0 0 6px 0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+    .title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13.5px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:18px;
+      border-radius:12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .section-title{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:16px;
+    }
+    .muted{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    ul { padding-left:18px; margin:8px 0 0 0; color:var(--muted) }
+    li { margin:8px 0; line-height:1.5 }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:8px;
+      font-size:14px;
+    }
+    th, td{
+      text-align:left;
+      padding:8px 10px;
+      border-bottom:1px dashed rgba(255,255,255,0.03);
+    }
+    th{ color:var(--muted); font-weight:600; font-size:13px }
+
+    .contact{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:8px;
+    }
+    .chip{
+      background:var(--glass);
+      padding:10px 12px;
+      border-radius:10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .cta-row{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent), #3ee0d0 60%);
+      color:#022a27;
+    }
+    .btn-muted{
+      background:transparent;
+      color:var(--muted);
+    }
+
+    .small {
+      font-size:13px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .grid{ grid-template-columns: 1fr; }
+      body{ padding:18px }
+      .logo{ width:70px; height:70px; font-size:18px }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="about-title">
+    <header class="hero" aria-hidden="false">
+      <div class="logo" aria-hidden="true">K-IDE</div>
+      <div class="title">
+        <h1 id="about-title">Kerala Institute of Digital Education (K-IDE)</h1>
+        <p class="muted">Practical, project-based training in digital technologies — web development, digital marketing (with AI), graphic & 3D design, trading and logistics.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="muted" style="font-size:12px">Locations</div>
+        <strong style="display:block">Thiruvananthapuram • Kochi</strong>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="About and details">
+      <!-- Left: About -->
+      <div class="card" id="about">
+        <div class="section-title">
+          <h2>About K-IDE</h2>
+        </div>
+        <p class="muted">
+          Kerala Institute of Digital Education (K-IDE) provides short professional diplomas and certificate courses focused on practical skills.
+          The approach is hands-on: live projects, agency tie-ups and trainer-led sessions to prepare learners for real digital roles.
+        </p>
+
+        <div style="margin-top:14px">
+          <div class="section-title">
+            <h2>Core courses</h2>
+          </div>
+
+          <table aria-label="Courses table">
+            <thead>
+              <tr><th>Course</th><th>Focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Full Stack Web Development</td><td>Front-end & back-end skills to build dynamic web apps</td></tr>
+              <tr><td>Professional Diploma in Digital Marketing with AI</td><td>Marketing strategies + AI tools for campaign optimisation</td></tr>
+              <tr><td>Graphic Design with 3D</td><td>Design fundamentals + 3D tools</td></tr>
+              <tr><td>Professional Diploma in Trading</td><td>Technical analysis, risk management, trading psychology</td></tr>
+              <tr><td>Logistics & Supply Chain Management</td><td>Basics of modern logistics and operations</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="section-title">
+            <h2>Features & strengths</h2>
+          </div>
+          <ul>
+            <li>Hands-on, project-based learning and live projects.</li>
+            <li>Agency arm (OXOPIX) that does client work — potential real-world exposure.</li>
+            <li>Hybrid delivery: online and offline classes available.</li>
+            <li>Certifications from external platforms (Google, HubSpot, etc.) alongside institute certificates.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="section-title">
+            <h2>Notes / things to check</h2>
+          </div>
+          <ul>
+            <li>Ask for placement statistics (how many students placed, companies, roles).</li>
+            <li>Confirm course duration, fee structure and class schedule (weekend/evening options).</li>
+            <li>Verify faculty credentials & sample curriculum for up-to-date tools.</li>
+            <li>Clarify certification validity and whether projects are portfolio-grade.</li>
+          </ul>
+        </div>
+
+        <p class="small">Want a version of this section tailored for mobile, or converted into a reusable component (React/Vue)? Tell me which framework and I'll make it.</p>
+      </div>
+
+      <!-- Right: Contact / quick info -->
+      <aside class="card" aria-label="Contact and locations">
+        <div class="section-title">
+          <h2>Contact & Locations</h2>
+        </div>
+
+        <div class="contact">
+          <div class="chip" title="Phone">
+            <!-- phone icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12 1.05.5 2.07 1.12 3l-.64.64a2 2 0 0 0-.45 2.11l1.9 4.3a2 2 0 0 0 1.9 1.28c.22 0 .44-.03.65-.08l.68-.18a2 2 0 0 1 2.11.45l.64.64c.93.62 1.95 1 3 1.12A2 2 0 0 1 22 16.92z" stroke="rgba(255,255,255,0.28)" stroke-width="1" fill="rgba(255,255,255,0.02)"/>
+            </svg>
+            <div>
+              <div style="font-weight:700; color:#e6eef6">+91 99466 86600</div>
+              <div class="muted" style="font-size:13px">keralaide@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="chip" title="Address">
+            <!-- location icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="rgba(255,255,255,0.28)" stroke-width="1" fill="rgba(255,255,255,0.02)"/>
+              <circle cx="12" cy="9" r="2.2" fill="rgba(255,255,255,0.04)"/>
+            </svg>
+            <div>
+              <div style="font-weight:700">Thiruvananthapuram • Kochi</div>
+              <div class="muted" style="font-size:13px">Trivandrum — Buraq Heights, Palayam<br/>Kochi — White Tower, Near Kadavanthra Metro</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+            <a class="btn btn-primary" href="mailto:keralaide@gmail.com" title="Email K-IDE">Contact via Email</a>
+            <a class="btn btn-muted" href="tel:+919946686600" title="Call K-IDE">Call Now</a>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="section-title"><h2>Certifications & extras</h2></div>
+            <div class="muted">Offers partner and external certifications (Google, HubSpot, Skill India mentions). Has an agency (OXOPIX) doing client work — check if live projects are available to students.</div>
+          </div>
+
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

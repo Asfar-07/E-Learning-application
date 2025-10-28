@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="/css/Style.css">
+    <link rel="stylesheet" href="/css/Header.css">
+    <link rel="stylesheet" href="/css/Contact.css">
+</head>
+
+<body> 
+    <div class="stars"></div>
+     <header class="header">
+        <a href="" class="logo"><img src="/images/logokide.png" alt=""></a>
+
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+        <nav class="navbar">
+            <a href="/" class="active">Home</a>
+            <a href="/about">About</a>
+            <a href="/course">Courses</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </header>
+    <section class="contact-Window">
+        <main>
+            <div class="contact-W-Left">
+                <h2>Contact Our Support and Tech Team</h2>
+                <p>We’re eager to address your challenges and pain points through technological innovation.
+                    
+            </div>
+            <div class="contact-W-Right">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.9766600359903!2d76.94877117352242!3d8.50164669702388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bb7b0ad6f511%3A0xa85de482d7d2b686!2sKerala%20Institute%20Of%20Digital%20Education%20(K-IDE)%20%7C%20Best%20digital%20Academy%20in%20Trivandrum!5e0!3m2!1sen!2sin!4v1757748802742!5m2!1sen!2sin" width="450" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </main>
+    </section>
+    <div class="contact-container">
+        <h2>Let’s <strong>work</strong> together</h2>
+        <p>We’ll contact you within a couple of hours to schedule a meeting to discuss your goals.</p>
+
+        <form th:action="@{/sendcontactmail}" th:object="${mailData}" method="post">
+            <input type="text" th:field="*{name}" name="fullname" placeholder="Your Full Name *" required>
+            <input type="text" th:field="*{companyName}" name="company" placeholder="Company Name">
+
+            <input type="email" th:field="*{email}" name="email" placeholder="Email Address *" required>
+            <input type="tel"  th:field="*{phoneNo}" name="phone" placeholder="Phone Number">
+
+            <select name="country" th:field="*{country}" required>
+                <option value="">Select Country *</option>
+                <option value="india">India</option>
+                <option value="usa">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="uae">UAE</option>
+                <option value="canada">Canada</option>
+            </select>
+
+            <textarea th:field="*{message}" class="full-width" name="message" placeholder="Message *" required></textarea>
+
+            <small>
+                By sending this form I confirm that I have read and accept the
+                <a href="#">Privacy Policy</a>
+            </small>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </div>
+</body>
+
+</html>

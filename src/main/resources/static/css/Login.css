@@ -1,0 +1,291 @@
+
+/* style for login page */
+
+
+/* --- Global Styles & Variables --- */
+:root {
+    --color-dark: #121212;
+    --color-surface: #1e1e1e;
+    --color-input-bg: #2b2b2b;
+    --color-text-white: #e0e0e0;
+    --color-text-placeholder: #a0a0a0;
+    --color-accent-yellow: #0ee6f5;;
+    --padding-base: 20px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--color-dark);
+    color: var(--color-text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('placeholder-background.jpg');
+    background-size: cover;
+}
+
+/* --- Modal/Form Container Styles --- */
+.form-backdrop {
+    width: 100%;
+    max-width: 1000px; 
+}
+
+.form-modal {
+    background-color: var(--color-surface);
+    padding: 30px 40px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    min-height: 500px; 
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--color-text-white);
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.close-btn:hover { opacity: 1; }
+
+/* --- Form View Toggle CSS --- */
+.form-view {
+    display: none; 
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.form-view.active {
+    display: block; 
+    opacity: 1;
+}
+
+/* --- Common Form Layout (Two Columns) --- */
+.form-row {
+    display: flex;
+    gap: 20px; 
+    margin-bottom: 15px;
+}
+
+/* * CRITICAL FIX FOR EQUAL SIZING 📐
+ * This ensures all direct children of form-row in the Sign Up form 
+ * (inputs, input wrappers, and select wrappers) are equal width.
+ */
+#create-account-view .form-row > * {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0; /* Important for flex items to shrink properly */
+}
+
+/* --- Login Specific Layout --- */
+#login-view {
+    max-width: 450px; 
+    margin: 0 auto;
+    text-align: center;
+}
+.login-form {
+    padding-top: 20px; 
+}
+#login-view .form-row {
+    display: block; /* Overrides flex to make login inputs full width */
+}
+#login-view .form-row input {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+/* --- Other Common Styling --- */
+.form-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--color-text-white);
+}
+
+/* Input Styles */
+input:not([type="file"]), select {
+    width: 100%; /* Ensure the element inside the wrapper fills its space */
+    padding: 18px 15px;
+    background-color: var(--color-input-bg);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--color-text-white);
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--color-accent-yellow);
+}
+
+/* Date/Select/File-Upload Styling */
+input[type="date"] { padding-right: 40px; color: var(--color-text-placeholder); }
+input[type="date"]:not([value=""]) { color: var(--color-text-white); }
+
+/* Custom Icon Group for Date */
+.input-icon-group { 
+    position: relative; 
+    /* width is now handled by flex-basis/grow on the parent form-row */
+}
+.calendar-icon { 
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%); 
+    color: var(--color-accent-yellow); pointer-events: none; 
+}
+
+/* Custom Dropdown Styling (Gender/Course) */
+.custom-select-wrapper { 
+    position: relative; 
+    /* width is now handled by flex-basis/grow on the parent form-row */
+}
+select { 
+    appearance: none; -webkit-appearance: none; -moz-appearance: none; 
+    cursor: pointer; 
+    color: var(--color-text-placeholder); 
+}
+select:valid { color: var(--color-text-white); }
+.select-arrow { 
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%); 
+    color: var(--color-text-placeholder); pointer-events: none; 
+}
+
+/* File Upload Styling (Single row, full width) */
+.file-upload-row { 
+    margin-bottom: 25px; 
+    /* No flex properties needed here as it's a single element */
+}
+.file-input-group { 
+    display: flex; align-items: center; background-color: var(--color-input-bg); 
+    padding: 10px 15px; border-radius: 4px; 
+    width: 100%;
+}
+.file-label { flex-shrink: 0; margin-right: 15px; color: var(--color-text-white); }
+.file-input { display: none; }
+.file-display { flex-grow: 1; color: var(--color-text-placeholder); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 15px; }
+.file-choose-btn { flex-shrink: 0; background-color: #3f3f3f; color: var(--color-text-white); border: 1px solid #555; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; font-size: 14px; }
+.file-choose-btn:hover { background-color: #555; }
+
+/* Password Condition Styling */
+.password-condition {
+    font-size: 14px;
+    color: var(--color-text-placeholder);
+    margin-top: -5px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    padding-left: 5px;
+}
+.password-condition i {
+    margin-right: 8px;
+    color: var(--color-accent-yellow);
+}
+
+
+/* Action Buttons */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    /* In the Sign Up form, the primary button and link are aligned here */
+}
+.form-actions.login-actions {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.primary-btn {
+    background-color: var(--color-accent-yellow);
+    color: var(--color-dark);
+    padding: 15px 30px; 
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.primary-btn.full-width {
+    width: 100%;
+    max-width: 450px; 
+}
+
+.secondary-link {
+    color: var(--color-accent-yellow);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+/* --- Media Queries --- */
+@media (max-width: 768px) {
+    .form-modal {
+        padding: 20px;
+        margin: 10px;
+        min-height: 400px;
+    }
+
+    /* Force all form rows to stack vertically on small screens */
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* Ensure Sign Up fields are full width when stacked */
+    #create-account-view .form-row > * {
+        flex-grow: 1;
+        flex-basis: auto; /* Revert to auto on small screens */
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .form-actions.login-actions {
+        align-items: stretch;
+    }
+
+    .primary-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* --- NEW: Forgot Password Link Styling --- */
+.forgot-password-container {
+    text-align: right; /* Aligns the link to the right side of the form */
+    margin-top: -10px; /* Pulls it up closer to the password field */
+    margin-bottom: 20px; /* Space before the login button */
+}
+
+.forgot-password-link {
+    color: var(--color-text-placeholder); /* Subtle grey color */
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.forgot-password-link:hover {
+    color: var(--color-accent-yellow); /* Highlight yellow on hover */
+    text-decoration: underline;
+}
+
+}

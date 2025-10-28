@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/account.css" />
+      <link rel="stylesheet" href="/css/UpdateProfile.css" />
+      <link rel="stylesheet" href="/css/Header.css">
+  </head>
+  <body>
+  <header class="header">
+      <a href="" class="logo"><img src="/images/logokide.png" alt="" /></a>
+
+      <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+      <nav class="navbar">
+          <a href="/" class="active">Home</a>
+          <a href="/about">About</a>
+          <a href="/course">Courses</a>
+          <a href="/contact">Contact</a>
+
+          <!-- 👇 Profile Section -->
+          <div class="profile-container">
+              <img
+                      th:if="${user.AvaterPath != null}" th:src="@{${user.AvaterPath}}"
+                      alt="Profile"
+                      class="profile-btn"
+                      id="profile-btn"
+              />
+              <img
+                      th:if="${user.AvaterPath == null}" th:src="@{/images/defaultDP.png}"
+                      alt="Profile"
+                      class="profile-btn"
+                      id="profile-btn"
+              />
+              <div class="profile-popup" id="profile-popup">
+                  <a id="delete-account-btn">Delete Account</a>
+                  <a onclick="cancel_update()">Edit</a>
+                  <a href="/logout">Logout</a>
+              </div>
+          </div>
+      </nav>
+  </header>
+
+  <!-- 👇 Delete Confirmation Modal -->
+  <div class="confirm-overlay" id="confirm-overlay">
+      <form th:action="@{/account/delete/{id}(id=${user.id})}" method="post" enctype="multipart/form-data">
+      <div class="confirm-box">
+          <h2>Are you sure?</h2>
+          <p>This action will permanently delete your account.</p>
+          <div class="confirm-actions">
+              <button id="cancel-delete">Cancel</button>
+              <button id="confirm-delete">Delete</button>
+          </div>
+      </div>
+      </form>
+  </div>
+
+
+  <div class="profile-edit-container" id="container-update">
+      <button class="cancel-update" onclick="cancel_update()"><i class="fa-solid fa-x"></i></button>
+      <h2 class="profile-title">Edit Profile</h2>
+
+      <form class="edit-profile-form" th:action="@{/updateuser/{id}(id=${user.id})}" th:object="${updateUser}"  method="post" enctype="multipart/form-data">
+          <div class="form-row">
+              <input type="text" placeholder="Full name" th:value="${user.name}" th:field="*{name}" required>
+              <input type="text" placeholder="Address" th:value="${user.address}" th:field="*{address}">
+          </div>
+
+          <div class="form-row">
+              <div class="input-icon-group">
+                  <input type="date" placeholder="dd-mm-yyyy" th:value="${user.DOB}" th:field="*{DOB}" required>
+                  <i class="fas fa-calendar-alt calendar-icon"></i>
+              </div>
+
+              <div class="custom-select-wrapper">
+                  <select th:value="${user.gender}" th:field="*{gender}" required>
+                      <option value="" disabled>Gender</option>
+                      <option value="male" selected>Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                  </select>
+                  <i class="fas fa-chevron-down select-arrow"></i>
+              </div>
+          </div>
+
+          <div class="form-row">
+              <input type="tel" placeholder="Phone number" th:value="${user.phoneNumber}" th:field="*{phoneNumber}">
+              <input type="email" placeholder="Email address" th:value="${user.email}"  required disabled>
+          </div>
+
+          <div class="form-row profile-photo-row">
+              <div class="profile-photo-upload">
+                  <img th:if="${user.AvaterPath != null}" th:src="@{${user.AvaterPath}}" alt="Profile Photo" class="current-profile-photo">
+                  <img th:if="${user.AvaterPath == null}" th:src="@{/images/defaultDP.png}"   alt="Profile Photo" class="current-profile-photo">
+                  <div class="file-input-group">
+                      <label for="profile-photo" class="file-label">Change Photo</label>
+                      <input type="file" id="profile-photo" class="file-input" name="file">
+                      <span class="file-display">No file chosen</span>
+                      <button type="button" class="file-choose-btn">Choose File</button>
+                  </div>
+              </div>
+          </div>
+
+          <div class="form-row">
+              <div class="custom-select-wrapper">
+                  <select th:value="${user.course}" th:field="*{course}" required>
+                      <option value="" disabled>Choose course</option>
+                      <option value="cs" selected>Computer Science</option>
+                      <option value="eng">Engineering</option>
+                      <option value="art">Liberal Arts</option>
+                      <option value="med">Medicine</option>
+                  </select>
+                  <i class="fas fa-chevron-down select-arrow"></i>
+              </div>
+              <input type="text" placeholder="Qualification (e.g., B.A., M.Sc.)" th:value="${user.qualification}" th:field="*{qualification}" required>
+          </div>
+
+<!--          <div class="form-row">-->
+<!--              <input type="password" placeholder="New Password (leave blank to keep current)">-->
+<!--          </div>-->
+          <p class="password-condition">
+              <i class="fas fa-info-circle"></i> Password requires min 8 chars, 1 alphabet, 1 symbol.
+          </p>
+          <div class="form-actions">
+              <button type="submit" class="btn primary-btn">Save Changes</button>
+              <button type="button" class="btn secondary-btn">Cancel</button>
+          </div>
+      </form>
+  </div>
+    <div class="container">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <img th:if="${user.AvaterPath == null}" th:src="@{/images/defaultDP.png}"  alt="Profile Photo" />
+          <img th:if="${user.AvaterPath != null}" th:src="@{${user.AvaterPath}}"  alt="Profile Photo" />
+
+        <div class="section contact-info">
+          <h4>Contact Information</h4>
+          <p><strong>Phone:</strong> <span th:text="${user.phoneNumber}"></span></p>
+          <p><strong>Address:</strong><span th:text="${user.address}"></span></p>
+          <p>
+            <strong>Email:</strong>
+            <a th:text="${user.email}"></a>
+          </p>
+        </div>
+
+        <hr />
+
+        <div class="section basic-info">
+          <h4>Basic Information</h4>
+          <p><strong>Birthday:</strong><span th:text="${user.DOB}"></span> </p>
+          <p><strong>Gender:</strong> <span th:text="${user.gender}"></span></p>
+        </div>
+      </div>
+
+      <!-- Main -->
+      <div class="main">
+        <div class="account-header">
+          <div>
+            <h2 th:text="${user.name}"></h2>
+            <p class="title">Product Designer</p>
+            <span>New York, NY</span>
+          </div>
+        </div>
+
+        <div class="course">
+          <strong>Course:</strong> <span>Java Full Stack</span><br />
+          <strong>duration:</strong> <span>6 months</span>
+        </div>
+
+        <div class="actions">
+          <a href="/course" class="btn">Start New Course</a>
+          <button class="btn btn-outline" onclick="cancel_update()">Edit</button>
+        </div>
+
+        <main class="profile-working-section">
+          <section class="working-selection">
+            <nav>
+              <ul id="selectorSection">
+                <li
+                  data-tab="Course"
+                  onclick="switchSection(this)"
+                  class="account_Selector"
+                >
+                  <i class="fa-solid fa-book"></i>Course
+                </li>
+                <li
+                  data-tab="Saved"
+                  onclick="switchSection(this)"
+                  class="account_Selector"
+                >
+                  <i class="fa-solid fa-bookmark"></i>Saved
+                </li>
+              </ul>
+            </nav>
+          </section>
+          <section  class="working-main">
+            <div id="Course" class="section-selector">
+              <div class="non-course">No Course Selected</div>
+            </div>
+            <div id="Saved" class="section-selector">
+              <div class="non-saved">No Saved</div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  <script>
+      const profileBtn = document.getElementById("profile-btn");
+   const profilePopup = document.getElementById("profile-popup");
+   const deleteBtn = document.getElementById("delete-account-btn");
+   const confirmOverlay = document.getElementById("confirm-overlay");
+   const cancelDelete = document.getElementById("cancel-delete");
+   const confirmDelete = document.getElementById("confirm-delete");
+
+   // Toggle profile popup
+   profileBtn.addEventListener("click", (e) => {
+     e.stopPropagation();
+     profilePopup.classList.toggle("active");
+   });
+
+   // Close profile popup when click outside
+   document.addEventListener("click", (e) => {
+     if (!profilePopup.contains(e.target) && e.target !== profileBtn) {
+       profilePopup.classList.remove("active");
+     }
+   });
+
+   // Open delete confirmation
+   deleteBtn.addEventListener("click", (e) => {
+     e.preventDefault();
+     profilePopup.classList.remove("active");
+     confirmOverlay.classList.add("active");
+   });
+
+   // Cancel delete
+   cancelDelete.addEventListener("click", () => {
+     confirmOverlay.classList.remove("active");
+   });
+
+   // Confirm delete
+   confirmDelete.addEventListener("click", () => {
+     confirmOverlay.classList.remove("active");
+     // alert(
+     //   "Your account has been deleted (you can replace this with real delete logic)."
+     // );
+   });
+  </script>
+
+    <script>
+      const listSelector = document.querySelectorAll(".account_Selector");
+      const selectorSection = document.querySelectorAll(".section-selector");
+      function switchSection(item) {
+        listSelector.forEach((element) => {
+          element.style.borderBottom = "none";
+          if (item == element) {
+            item.style.borderBottom = "#007bff solid 2px";
+          }
+          const target = item.getAttribute("data-tab");
+          selectorSection.forEach((elementsection) => {
+            elementsection.style.display = "none";
+            if (target == elementsection.id) {
+                console.log(target)
+                elementsection.style.display = "block";
+            }
+          });
+        });
+      }
+       const updateC=document.getElementById("container-update");
+        function  cancel_update() {
+            const updateC=document.getElementById("container-update");
+            console.log(updateC.style.display)
+            if(updateC.style.display=="none"){
+                updateC.style.display='block';
+            }else{
+                 updateC.style.display='none';
+            }
+
+        }
+    </script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+         // File upload logic (reused from sign-up form)
+         const fileChooseBtn = document.querySelector('.file-choose-btn');
+         const profilePhotoInput = document.getElementById('profile-photo');
+         const fileDisplaySpan = document.querySelector('.file-display');
+         const currentProfilePhoto = document.querySelector('.current-profile-photo');
+
+         if (fileChooseBtn && profilePhotoInput && fileDisplaySpan) {
+             fileChooseBtn.addEventListener('click', function() {
+                 profilePhotoInput.click();
+             });
+
+             profilePhotoInput.addEventListener('change', function() {
+                 const fileName = this.files.length > 0 ? this.files[0].name : 'No file chosen';
+                 fileDisplaySpan.textContent = fileName;
+
+                 // Display chosen image as a preview
+                 if (this.files && this.files[0]) {
+                     const reader = new FileReader();
+                     reader.onload = function(e) {
+                         currentProfilePhoto.src = e.target.result;
+                     };
+                     reader.readAsDataURL(this.files[0]);
+                 }
+             });
+         }
+     });
+  </script>
+  </body>
+</html>

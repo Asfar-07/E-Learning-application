@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Combatable" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/Style.css">
+    <link rel="stylesheet" href="/css/Footer.css">
+    <link rel="stylesheet" href="/css/Header.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!--header design-->
+<header class="header">
+    <a href="" class="logo"><img src=/images/logokide.png alt=""></a>
+
+    <i class="fa-solid fa-bars" id="menu-icon"></i>
+
+    <nav class="navbar">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Courses</a>
+        <a href="#portfolio">Gallery</a>
+        <a href="/register" th:if="${session.email == null}">Profile</a>
+        <a th:href="@{'/account/' + ${session.userId}}" th:if="${session.email != null}" >Profile</a>
+        <a href="/register" class="btn" th:if="${session.email == null}">Login</a>
+        <a href="/logout" class="btn" th:if="${session.email != null}">LogOut</a>
+    </nav>
+</header>
+<!--home section-->
+<section class="home" id="home">
+    <div class="home-content">
+
+        <h1>KERALA INSTITUTE OF DIGITAL EDUCATION</h1>
+        <h3>For <span class="multiple-text"></span></h3>
+        <p>
+            Welcome to the Kerala Institute of Digital Education (K-IDE), located in the vibrant city of Trivandrum
+            and Kochi in Kerala. Our institute offers three comprehensive professional courses designed to meet the
+            demands of the ever-evolving digital industry.
+            At K-IDE, we believe in the power of education and innovation to drive positive change. Welcome to
+            K-IDE—the gateway to success
+        </p>
+        <div class="social-media">
+            <a href="https://www.facebook.com/share/19nQZr4GMn/" target="_blank"><i
+                    class="fa-brands fa-facebook-f"></i> </a>
+            <a href="https://youtube.com/@k-ide?si=1PeBVO94dPU61mSU" target="_blank"><i class="fa-brands fa-youtube"></i> </a>
+            <a href="https://www.instagram.com/k_instituteofdigitaleducation?igsh=MTQwamZrNTRqdm05Ng==" target="_blank"><i
+                    class="fa-brands fa-instagram"></i> </a>
+            <a href="https://www.linkedin.com/company/kerala-institute-of-digital-education/"
+               target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <a href="/contact" class="btn" target="_blank">Contact</a>
+    </div>
+    <div class="home-img">
+        <img src=/images/Futuristic_Business_Scene_With_Isometric_Digital_Dashboard-removebg-preview.png alt="">
+
+    </div>
+
+</section>
+<!--about section design-->
+<section class="about" id="about">
+    <div class="about-img">
+        <img src=/images/Futuristic_Isometric_Business_Scene_With_Vibrant_Digital_Dashboards-removebg-preview.png alt="">
+    </div>
+    <div class="about-content">
+        <h2 class="heading">About <span>Us</span></h2>
+        <h3>KIDE</h3>
+        <p>At K-IDE, we prioritize hands-on learning, industry-relevant curriculum, and personalized mentorship to
+            ensure that our students are well-equipped to thrive in their chosen fields. Whether you're looking to
+            launch a successful career in digital marketing, web development, or graphic design, K-IDE is your
+            gateway to excellence in the digital realm.
+
+            At K-IDE, we're also a premier Digital Marketing Agency (OXOPIX), dedicated to helping businesses thrive
+            in the digital sphere. Whether you're a start-up looking to establish your online presence or an
+            established enterprise seeking to boost your digital marketing efforts, we've got you covered. Our
+            tailored strategies and data-driven approach ensure that your brand stands out in today's competitive
+            digital landscape.
+        </p>
+        <a href="/about" class="btn">Read more</a>
+    </div>
+</section>
+<section class="services" id="services">
+    <h2 class="heading">Our <span>Courses</span></h2>
+
+    <div class="services-container">
+        <div class="services-box">
+            <i class="fa-solid fa-code"></i>
+            <h3>Web Devolopment</h3>
+            <p> creating and maintaining websites or web applications that run on the internet. It involves building
+                everything
+                you see and interact with on a website — from layout and
+                design to functionality and performance.</p>
+            <a href="/course" class="btn">Read more</a>
+        </div>
+
+
+        <div class="services-box">
+            <i class="fa-solid fa-palette"></i>
+            <h3>Graphic Disigning</h3>
+            <p>creating and maintaining websites or web applications that run on the internet. It involves building
+                everything
+                you see and interact with on a website — from layout and
+                design to functionality and performance.</p>
+            <a href="/course" class="btn">Read more</a>
+        </div>
+
+
+        <div class="services-box">
+            <i class="fa-solid fa-chart-simple"></i>
+            <h3>Digital Marketing</h3>
+            <p>creating and maintaining websites or web applications that run on the internet. It involves building
+                everything
+                you see and interact with on a website — from layout and
+                design to functionality and performance. </p>
+            <a href="/course" class="btn">Read more</a>
+        </div>
+    </div>
+</section>
+<!--portfolio section design-->
+<section class="portfolio" id="portfolio">
+    <h2 class="heading">Latest <span>Photos</span></h2>
+
+    <div class="portfolio-container">
+        <div class="portfolio-box">
+            <img src=/images/kide1tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>High-Tech Classrooms</h4>
+                <p>Smart Classrooms equiped with modern technology for enhanced learning</p>
+
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <img src=/images/kide7tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>Scholarly environment</h4>
+                <p>An intellectually vibrant space that nurtures curiosity and excellence</p>
+
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <img src=/images/kide3tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>Career Guidance</h4>
+                <p>Proccess of helping individuals to buil a career</p>
+
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <img src=/images/kide4tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>Education Hub</h4>
+                <p>Every course is a step toward your dream</p>
+
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <img src=/images/kide9tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>Placement Assistance</h4>
+                <p>Guiding you from classroom to career with expert placement assistance</p>
+
+            </div>
+        </div>
+
+        <div class="portfolio-box">
+            <img src=/images/kide8tel.jpg alt="">
+            <div class="portfolio-layer">
+                <h4>Community Support</h4>
+                <p>Where support fuels every student's success</p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="kide-footer">
+    <div class="footer-grid">
+        <div class="footer-left-col">
+            <div class="footer-nav">
+                <a href="#home" class="footer-link">Home</a>
+                <a href="#about" class="footer-link">ABOUT</a>
+                <a href="#services" class="footer-link">COURSES</a>
+                <a href="#portfolio" class="footer-link">GALLERY</a>
+                <a href="/contact" class="footer-link" style="cursor: pointer;">CONTACT</a>
+            </div>
+
+            <div class="footer-cta">
+                <h3 class="cta-title">JOIN FOR MONTHLY UPDATES</h3>
+                <div class="email-signup">
+                    <a href="/register">login</a>
+                    <button type="submit" class="submit-btn"></button>
+                </div>
+            </div>
+
+            <p class="footer-copyright">
+                &copy; 2025 KERALA INSTITUTE OF DIGITAL EDUCATION
+            </p>
+        </div>
+
+        <div class="footer-right-col">
+            <h4 class="location-title">KERALA, INDIA</h4>
+            <address class="contact-info">
+                K-IDE ,
+                Near university, Palayam,
+                Thiruvananthapuram, Kerala, 695001 <br>
+                +91 99466 86600<br>
+                keralaide@gmail.com
+            </address>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/scrollreveal"></script>
+
+<!--typed js-->>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+<!--coustom js-->
+<script src="/script/scriptHome.js"></script>
+
+
+</body>
+
+</html>

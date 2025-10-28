@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reset Password</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f3f3f3; }
+        .container { background: #fff; padding: 30px; border-radius: 12px; width: 350px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input, button { width: 100%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 8px; }
+        button { background: #007bff; color: white; border: none; cursor: pointer; }
+        button:disabled { background: gray; cursor: not-allowed; }
+        .otp-section { display: none; margin-top: 20px; }
+        .message { margin-top: 10px; color: #d33; font-size: 0.9em; }
+        .timer { font-size: 0.9em; color: #007bff; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Reset Password</h2>
+
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <button id="sendOtpBtn" onclick="sendOtp()">Send OTP</button>
+    <div id="msg" class="message"></div>
+
+    <div class="otp-section" id="otpSection">
+        <input type="text" id="otp" placeholder="Enter OTP">
+        <button id="verifyBtn" onclick="verifyOtp()">Verify OTP</button>
+        <div id="timer" class="timer"></div>
+    </div>
+</div>
+
+<script>
+    let timerInterval;
+    let countdown = 120; // 2 minutes
+
+    function sendOtp() {
+      const email = document.getElementById("email").value;
+      const msg = document.getElementById("msg");
+      msg.style.color = "#007bff";
+      msg.textContent = "Sending OTP...";
+
+      fetch("http://localhost:8080/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "email=" + encodeURIComponent(email)
+      })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        return res.text();
+      })
+      .then(text => {
+        msg.style.color = "green";
+        msg.textContent = text;
+        document.getElementById("otpSection").style.display = "block";
+        startTimer();
+      })
+      .catch(() => {
+        msg.style.color = "red";
+        msg.textContent = "Invalid email or user not found.";
+      });
+    }
+
+    function startTimer() {
+      const timer = document.getElementById("timer");
+      countdown = 120;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const min = Math.floor(countdown / 60);
+        const sec = countdown % 60;
+        timer.textContent = `OTP valid for ${min}:${sec < 10 ? '0' + sec : sec}`;
+        countdown--;
+        if (countdown < 0) {
+          clearInterval(timerInterval);
+          timer.textContent = "OTP expired. Please resend.";
+          document.getElementById("otpSection").style.display = "none";
+        }
+      }, 1000);
+    }
+
+    function verifyOtp() {
+      const email = document.getElementById("email").value;
+      const otp = document.getElementById("otp").value;
+      const msg = document.getElementById("msg");
+
+      fetch("http://localhost:8080/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otp)}`
+      })
+      .then(res => {
+        if (!res.ok) throw new Error();
+        return res.text();
+      })
+      .then(() => {
+        msg.style.color = "green";
+        msg.textContent = "OTP verified successfully!";
+        clearInterval(timerInterval);
+        setTimeout(() => window.location.href = `/reset-password-page?email=${encodeURIComponent(email)}`, 1000);
+      })
+      .catch(() => {
+        msg.style.color = "red";
+        msg.textContent = "Invalid or expired OTP.";
+      });
+    }
+</script>
+</body>
+</html>

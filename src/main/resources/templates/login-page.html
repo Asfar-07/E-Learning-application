@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access</title>
+    <link rel="stylesheet" href="/css/Login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="form-backdrop">
+        <div class="form-modal">
+            <a href="/" class="close-btn"><i class="fa-solid fa-house"></i></a>
+            
+            <div id="create-account-view" class="form-view active">
+                <h2 class="form-title">Create Account</h2>
+                <form class="create-account-form" th:action="@{/signup}" th:object="${collectdata}"  method="post" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <input type="text"  placeholder="Full name" th:field="*{name}" required>
+                        <input type="text" placeholder="Address" th:field="*{address}">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-icon-group">
+                            <input type="text" placeholder="dd-mm-yyyy" th:field="*{DOB}" onfocus="(this.type='date')" onblur="(this.type='text')" required>
+                            <i class="fas fa-calendar-alt calendar-icon"></i>
+                        </div>
+                        
+                        <div class="custom-select-wrapper">
+                            <select th:field="*{gender}" required>
+                                <option value="" disabled selected>Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <input type="tel" placeholder="Phone number" th:field="*{phoneNumber}">
+                        <input type="email" placeholder="Email address" th:field="*{email}" required>
+                    </div>
+
+                    <div class="form-row file-upload-row">
+                        <div class="file-input-group">
+                            <label for="profile-photo" class="file-label">Profile photo</label>
+                            <input type="file" id="profile-photo" name="file" class="file-input">
+                            <span class="file-display">No file chosen</span>
+                            <button type="button" class="file-choose-btn">Choose File</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="custom-select-wrapper">
+                            <select th:field="*{course}" required>
+                                <option value="" disabled selected>Choose course</option>
+                                <option value="cs">Computer Science</option>
+                                <option value="eng">Engineering</option>
+                                <option value="art">Liberal Arts</option>
+                                <option value="med">Medicine</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-arrow"></i>
+                        </div>
+                        <input type="text" placeholder="Qualification (e.g., B.A., M.Sc.)" th:field="*{qualification}" required>
+                    </div>
+
+                    <div class="form-row">
+                       
+                        <input 
+                            type="password" 
+                            placeholder="Password" 
+                            id="signup-password" 
+                            pattern="(?=.*[A-Za-z])(?=.*[!@#$%^&*])(?=.{8,}).*" 
+                            title="Must contain at least 8 characters, one alphabet, and one symbol."
+                            th:field="*{password}"
+                            required
+                        >
+                    </div>
+                    <p class="password-condition">
+                        <i class="fas fa-info-circle"></i> Password requires min 8 chars, 1 alphabet, 1 symbol.
+                    </p>
+                    <p th:text="${signStatus}"></p>
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary-btn">Create account</button>
+                        <a href="#" class="secondary-link" id="show-login-link">Already have account?</a>
+                    </div>
+                </form>
+            </div>
+
+            <div id="login-view" class="form-view">
+                <h2 class="form-title">Login to Account</h2>
+                <form class="login-form" th:action="@{/login}"   method="post">
+                    <div class="form-row single-column">
+                        <input type="text" placeholder="Username or Email" name="email" required>
+                        <input type="password" placeholder="Password" name="password" required>
+                    </div>
+
+                    <div class="forgot-password-container">
+                        <a href="/resetpass" class="forgot-password-link" id="forgot-password-link">Forgot password?</a>
+                    </div>
+
+                    <div class="form-actions login-actions">
+                        <p th:text="${loginStatus}"></p>
+                        <button type="submit" class="btn primary-btn full-width">Login</button>
+                        <a href="#" class="secondary-link" id="show-signup-link">Don't have an account? Sign Up</a>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const createView = document.getElementById('create-account-view');
+            const loginView = document.getElementById('login-view');
+            const showLoginLink = document.getElementById('show-login-link');
+            const showSignupLink = document.getElementById('show-signup-link');
+            const forgotPasswordLink = document.getElementById('forgot-password-link'); // NEW
+
+            function toggleForms(showLogin) {
+                if (showLogin) {
+                    createView.classList.remove('active');
+                    loginView.classList.add('active');
+                    document.querySelector('.form-title').textContent = 'Login to Account'; 
+                } else {
+                    loginView.classList.remove('active');
+                    createView.classList.add('active');
+                    document.querySelector('.form-title').textContent = 'Create Account'; 
+                }
+            }
+
+            // Event Listeners for Toggling
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleForms(true);
+            });
+
+            showSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleForms(false);
+            });
+            
+            // NEW: Forgot Password Alert Handler
+<!--            forgotPasswordLink.addEventListener('click', (e) => {-->
+<!--                e.preventDefault();-->
+<!--                alert("A temporary password sent to your email");-->
+<!--            });-->
+
+            // File upload logic (kept from previous code)
+            const fileChooseBtn = document.querySelector('.file-choose-btn');
+            const profilePhotoInput = document.getElementById('profile-photo');
+            const fileDisplaySpan = document.querySelector('.file-display');
+
+            if (fileChooseBtn && profilePhotoInput && fileDisplaySpan) {
+                fileChooseBtn.addEventListener('click', function() {
+                    profilePhotoInput.click();
+                });
+
+                profilePhotoInput.addEventListener('change', function() {
+                    const fileName = this.files.length > 0 ? this.files[0].name : 'No file chosen';
+                    fileDisplaySpan.textContent = fileName;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* 🪟 Glass Footer */
+/* --- Root Variables (for consistency) --- */
+:root {
+    --footer-bg-color: #000000; /* Pure black as in the image */
+    --footer-text-color: #ffffff; /* Pure white text */
+    --footer-link-color: #f0f0f0; /* Slightly off-white for links */
+    --footer-input-border: #ffffff; /* White underline for input */
+    --footer-placeholder-color: #a0aaae; /* Lighter grey for placeholder */
+    --footer-font-family: 'Helvetica Neue', Arial, sans-serif; /* Modern sans-serif */
+    --footer-padding-y: 80px; /* Vertical padding for the footer */
+    --footer-padding-x: 60px; /* Horizontal padding for the footer */
+}
+
+/* --- Base Body Styling (for demonstration) --- */
+
+
+/* Push footer to the bottom */
+body > *:not(footer) {
+    flex-grow: 1;
+}
+
+
+/* --- Footer Container --- */
+.kide-footer {
+    background-color: var(--footer-bg-color);
+    color: var(--footer-text-color);
+    padding: var(--footer-padding-y) var(--footer-padding-x);
+    font-size: 14px;
+    line-height: 1.6;
+    z-index: 15;
+    position: relative;
+}
+
+/* --- Grid Layout for Main Sections --- */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Left column wider than right */
+    gap: 40px; /* Space between columns */
+    max-width: 1200px; /* Max width to contain content, adjust as needed */
+    margin: 0 auto; /* Center the grid */
+    align-items: flex-start; /* Align content to the top */
+}
+
+/* --- Left Column Styling --- */
+.footer-left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes copyright to bottom if space allows */
+    height: 100%; /* Important for justify-content to work if parent has fixed height */
+    min-height: 200px; /* Ensure sufficient space for content */
+}
+
+/* Footer Navigation */
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap; /* Allow links to wrap on smaller screens */
+    gap: 20px 40px; /* Vertical and horizontal gap between links */
+    margin-bottom: 40px; /* Space below navigation */
+}
+
+.footer-link {
+    color: var(--footer-link-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Prevent links from breaking mid-word */
+}
+
+.footer-link:hover {
+    color: var(--footer-text-color);
+}
+
+/* Newsletter Call to Action */
+.footer-cta {
+    margin-bottom: 60px; /* Space above copyright */
+}
+
+.cta-title {
+    font-size: 32px; /* Larger font for CTA title */
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--footer-text-color);
+    letter-spacing: 0.02em;
+}
+
+.email-signup {
+    display: flex;
+    align-items: flex-end; /* Align input and button baseline */
+    border-bottom: 1px solid var(--footer-input-border);
+    padding-bottom: 8px; /* Space between text and underline */
+    width: fit-content; /* Shrink to fit content */
+}
+
+.email-input {
+    background: none;
+    border: none;
+    color: var(--footer-text-color);
+    font-size: 20px; /* Larger font for email input */
+    padding: 0;
+    outline: none;
+    width: 250px; /* Fixed width for the input field */
+}
+
+.email-input::placeholder {
+    color: var(--footer-placeholder-color);
+    opacity: 1; /* Firefox default opacity */
+}
+
+.submit-btn {
+    background: none;
+    border: none;
+    width: 20px; /* Size of the dash/arrow button */
+    height: 2px; /* Height of the dash */
+    margin-left: 10px;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    flex-shrink: 0; /* Prevent button from shrinking */
+    transition: transform 0.3s ease;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--footer-text-color);
+    transform: translateY(-50%);
+}
+
+.submit-btn:hover {
+    transform: translateX(5px); /* Simple hover effect for the dash */
+}
+
+
+/* Copyright Text */
+.footer-copyright {
+    color: var(--footer-placeholder-color);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --- Right Column Styling --- */
+.footer-right-col {
+    text-align: right;
+}
+
+.location-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 25px;
+    color: var(--footer-text-color);
+}
+
+.contact-info {
+    font-style: normal; /* Remove default italic for address */
+    color: var(--footer-link-color);
+    white-space: pre-line; /* Preserves line breaks in HTML address */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr; /* Stack columns vertically */
+        gap: 60px; /* More space between stacked sections */
+    }
+
+    .footer-left-col {
+        min-height: auto; /* Allow height to adjust naturally */
+    }
+
+    .footer-cta {
+        margin-bottom: 40px;
+    }
+
+    .email-input {
+        width: 100%; /* Make email input full width on smaller screens */
+        max-width: 300px; /* Max width for input to not be too wide */
+    }
+
+    .email-signup {
+        width: 100%; /* Make the underline span full width */
+        justify-content: space-between; /* Push button to end if possible */
+    }
+
+    .footer-right-col {
+        text-align: left; /* Align right column content to left when stacked */
+    }
+
+    .location-title {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .kide-footer {
+        padding: 50px 20px; /* Reduce padding on very small screens */
+    }
+
+    .cta-title {
+        font-size: 26px; /* Smaller CTA title */
+    }
+
+    .email-input {
+        font-size: 18px;
+    }
+
+    .footer-nav {
+        flex-direction: column; /* Stack nav links vertically */
+        gap: 10px; /* Smaller gap between stacked links */
+        margin-bottom: 30px;
+    }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Contact Form Submission</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 25px 30px;
+        }
+
+        h2 {
+            color: #1e88e5;
+            border-bottom: 2px solid #1e88e5;
+            padding-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .info {
+            margin-top: 20px;
+        }
+
+        .info p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .message-box {
+            background-color: #f1f5fb;
+            border-left: 4px solid #1e88e5;
+            padding: 12px 16px;
+            margin-top: 12px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>📩 New Contact Request</h2>
+
+    <div class="info">
+        <p><span class="label">Full Name:</span> <span th:text="${fullName}">John Doe</span></p>
+        <p><span class="label">Company:</span> <span th:text="${companyName}">Acme Corp</span></p>
+        <p><span class="label">Email:</span> <span th:text="${email}">johndoe@example.com</span></p>
+        <p><span class="label">Phone:</span> <span th:text="${phone}">+1 234 567 890</span></p>
+        <p><span class="label">Country:</span> <span th:text="${country}">United States</span></p>
+
+        <div class="message-box">
+            <span th:text="${message}">This is a sample message from the contact form.</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>— Sent automatically from your website contact form —</p>
+    </div>
+</div>
+</body>
+</html>
